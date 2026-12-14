@@ -19,6 +19,7 @@ import time
 import hashlib
 import socket
 import ssl
+import subprocess
 import http.client
 import urllib.parse
 import urllib.request
@@ -486,15 +487,20 @@ def check_once(cfg, state, subs):
 
     first_run = bool(state.get("first_run"))
     pending = []
+    fresh = {}
     for url, title in links:
         kind, date = classify(title)
         if kind != "changes":
             continue
         head = http_head(url)
         etag, lm = head.get("etag", ""), head.get("last-modified", "")
+        if not etag and not lm:
+            # HEAD не сработал — не помечаем файл как обработанный, попробуем в следующий запуск
+            log("HEAD не вернул метаданные: %s" % title)
+            continue
         prev = state["files"].get(url)
         changed = prev is None or prev.get("etag") != etag or prev.get("last_modified") != lm
-        state["files"][url] = {"title": title, "date": date, "etag": etag, "last_modified": lm}
+        fresh[url] = {"title": title, "date": date, "etag": etag, "last_modified": lm}
         if changed:
             pending.append((url, title, date))
 
@@ -511,9 +517,10 @@ def check_once(cfg, state, subs):
         try:
             data = http_get(url)
         except Exception as e:
-            log("не скачал %s: %s" % (url, e))
+            log("не скачал %s: %s — попробую в следующий запуск" % (url, e))
             continue
         cache = {}
+        all_ok = True
         for s in active:
             group = s["group"]
             key = norm(group)
@@ -530,8 +537,56 @@ def check_once(cfg, state, subs):
             if send_text(cfg, chat, build_changes_message(group, date, rows)):
                 state["sent"][sent_key] = time.strftime("%Y-%m-%d %H:%M:%S")
                 log("отправлено %s -> %s" % (date, chat))
+            else:
+                all_ok = False
+                log("не удалось отправить %s -> %s — повторю в следующий запуск" % (date, chat))
+        if all_ok:
+            state["files"][url] = fresh[url]
+        else:
+            log("файл %s остаётся на повтор" % title)
 
     save_json(STATE_PATH, state)
+
+
+def git_commit():
+    """Закоммитить state.json и subscriptions.json (только в GitHub Actions)."""
+    if not os.path.isdir(os.path.join(BASE, ".git")):
+        return
+    try:
+        subprocess.run(["git", "add", "state.json", "subscriptions.json"], cwd=BASE, capture_output=True)
+        diff = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=BASE, capture_output=True)
+        if diff.returncode != 0:
+            msg = "state: " + time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+            subprocess.run(
+                ["git", "-c", "user.name=schedule-bot", "-c", "user.email=schedule-bot@users.noreply.github.com",
+                 "commit", "-m", msg],
+                cwd=BASE, capture_output=True,
+            )
+            subprocess.run(["git", "push"], cwd=BASE, capture_output=True)
+            log("состояние закоммичено (%s)" % msg)
+    except Exception as e:
+        log("git error: %s" % e)
+
+
+def dispatch_next():
+    """Запустить следующий длинный прогон через GitHub API (GITHUB_TOKEN)."""
+    token = os.environ.get("GITHUB_TOKEN")
+    repo = os.environ.get("GITHUB_REPOSITORY")
+    if not token or not repo:
+        return
+    url = "https://api.github.com/repos/%s/actions/workflows/schedule.yml/dispatches" % repo
+    body = json.dumps({"ref": os.environ.get("GITHUB_REF_NAME", "main")}).encode("utf-8")
+    req = urllib.request.Request(url, data=body, method="POST", headers={
+        "Authorization": "Bearer " + token,
+        "Accept": "application/vnd.github+json",
+        "Content-Type": "application/json",
+        "User-Agent": "schedule-bot",
+    })
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            log("следующий запуск отправлен: HTTP %s" % r.status)
+    except Exception as e:
+        log("dispatch error: %s" % e)
 
 
 def main():
@@ -541,17 +596,33 @@ def main():
     if not os.path.exists(SUBS_PATH):
         save_subs(subs)  # создаём файл подписок, чтобы он попал в репозиторий
     once = "--once" in sys.argv
-    log("=== бот v2 запущен, подписок: %d ===" % len(subs["subs"]))
+    loop_min = 0
+    if "--loop" in sys.argv:
+        try:
+            loop_min = int(sys.argv[sys.argv.index("--loop") + 1])
+        except Exception:
+            loop_min = 330
+    log("=== бот v2 запущен, подписок: %d, режим: %s ===" % (
+        len(subs["subs"]), ("loop %d мин" % loop_min) if loop_min else ("once" if once else "демон")))
 
+    end_at = (time.time() + loop_min * 60) if loop_min else None
     while True:
         try:
             handle_commands(cfg, state, subs)
             check_once(cfg, state, subs)
+            if loop_min:
+                git_commit()
         except Exception:
             log("ОШИБКА в цикле:\n%s" % traceback.format_exc())
         if once:
             return
+        if end_at is not None and time.time() + 60 >= end_at:
+            break
         time.sleep(600)
+
+    if loop_min:
+        log("цикл завершён, запускаю следующий")
+        dispatch_next()
 
 
 if __name__ == "__main__":
