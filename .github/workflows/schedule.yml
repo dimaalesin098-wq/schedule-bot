@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: schedule-bot
@@ -15,7 +16,7 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 355
 
     steps:
       - uses: actions/checkout@v4
@@ -27,11 +28,12 @@ jobs:
       - name: Зависимости
         run: pip install --quiet --disable-pip-version-check pymupdf
 
-      - name: Проверить расписание
+      - name: Бот — непрерывный цикл (5,5 ч)
         env:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
           CHAT_ID: ${{ secrets.CHAT_ID }}
-        run: python schedule_bot.py --once
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python schedule_bot.py --loop 330
 
       - name: Сохранить состояние и подписки
         if: always()
