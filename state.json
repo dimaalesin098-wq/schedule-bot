@@ -285,6 +285,18 @@
       "date": "16.12.2026",
       "etag": "\"6b20c6aa-1ed61\"",
       "last_modified": "Tue, 15 Dec 2026 04:48:42 GMT"
+    },
+    "https://www.fa.ru/upload/constructor/c30/zelog9w6agtewze22h2vwmpx6mffduv6/17.12.2026.pdf": {
+      "title": "17.12.2026",
+      "date": "17.12.2026",
+      "etag": "\"6b221482-1f283\"",
+      "last_modified": "Wed, 16 Dec 2026 04:33:06 GMT"
+    },
+    "https://www.fa.ru/upload/constructor/c28/ma2f2zci5xrmsud031zd5z7g2lsp14bw/16.12.2026.pdf": {
+      "title": "16.12.2026",
+      "date": "16.12.2026",
+      "etag": "\"6b2214a7-1ed61\"",
+      "last_modified": "Wed, 16 Dec 2026 04:33:43 GMT"
     }
   },
   "first_run": false,
@@ -350,6 +362,11 @@
     "https://www.fa.ru/upload/constructor/57d/xxqtuug3rrdu16zm57hfwta0tcogtm8q/15.12.2026.pdf|8688627722": "2026-12-14 14:13:46",
     "https://www.fa.ru/upload/constructor/96b/wth4lgx6jqz4l8lt137rmti2sl6nfzqr/16.12.2026.pdf|1869030255": "2026-12-15 04:56:59",
     "https://www.fa.ru/upload/constructor/96b/wth4lgx6jqz4l8lt137rmti2sl6nfzqr/16.12.2026.pdf|5991174919": "2026-12-15 04:57:00",
-    "https://www.fa.ru/upload/constructor/96b/wth4lgx6jqz4l8lt137rmti2sl6nfzqr/16.12.2026.pdf|8688627722": "2026-12-15 04:57:00"
+    "https://www.fa.ru/upload/constructor/96b/wth4lgx6jqz4l8lt137rmti2sl6nfzqr/16.12.2026.pdf|8688627722": "2026-12-15 04:57:00",
+    "https://www.fa.ru/upload/constructor/c30/zelog9w6agtewze22h2vwmpx6mffduv6/17.12.2026.pdf|1869030255": "2026-12-16 04:40:33",
+    "https://www.fa.ru/upload/constructor/c30/zelog9w6agtewze22h2vwmpx6mffduv6/17.12.2026.pdf|8688627722": "2026-12-16 04:40:33",
+    "https://www.fa.ru/upload/constructor/c28/ma2f2zci5xrmsud031zd5z7g2lsp14bw/16.12.2026.pdf|1869030255": "2026-12-16 04:40:36",
+    "https://www.fa.ru/upload/constructor/c28/ma2f2zci5xrmsud031zd5z7g2lsp14bw/16.12.2026.pdf|5991174919": "2026-12-16 04:40:37",
+    "https://www.fa.ru/upload/constructor/c28/ma2f2zci5xrmsud031zd5z7g2lsp14bw/16.12.2026.pdf|8688627722": "2026-12-16 04:40:37"
   }
 }
