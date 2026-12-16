@@ -321,6 +321,12 @@
       "date": "16.12.2026",
       "etag": "\"6b2237d0-1ed5e\"",
       "last_modified": "Wed, 16 Dec 2026 07:03:44 GMT"
+    },
+    "https://www.fa.ru/upload/constructor/1d7/fndhn6elmrigmqo2vhxrmcigmy6o0sq1/17.12.2026.pdf": {
+      "title": "17.12.2026",
+      "date": "17.12.2026",
+      "etag": "\"6b226bf2-1f295\"",
+      "last_modified": "Wed, 16 Dec 2026 10:46:10 GMT"
     }
   },
   "first_run": false,
@@ -401,6 +407,8 @@
     "https://www.fa.ru/upload/constructor/09a/106de7m0d773udchsk98xfbflzxh09i7/17.12.2026.pdf|8688627722": "2026-12-16 07:12:26",
     "https://www.fa.ru/upload/constructor/eff/s7iwa8ug20k77v2qrmv0riiaw5q7q3el/16.12.2026.pdf|1869030255": "2026-12-16 07:12:28",
     "https://www.fa.ru/upload/constructor/eff/s7iwa8ug20k77v2qrmv0riiaw5q7q3el/16.12.2026.pdf|5991174919": "2026-12-16 07:12:29",
-    "https://www.fa.ru/upload/constructor/eff/s7iwa8ug20k77v2qrmv0riiaw5q7q3el/16.12.2026.pdf|8688627722": "2026-12-16 07:12:29"
+    "https://www.fa.ru/upload/constructor/eff/s7iwa8ug20k77v2qrmv0riiaw5q7q3el/16.12.2026.pdf|8688627722": "2026-12-16 07:12:29",
+    "https://www.fa.ru/upload/constructor/1d7/fndhn6elmrigmqo2vhxrmcigmy6o0sq1/17.12.2026.pdf|1869030255": "2026-12-16 10:54:21",
+    "https://www.fa.ru/upload/constructor/1d7/fndhn6elmrigmqo2vhxrmcigmy6o0sq1/17.12.2026.pdf|8688627722": "2026-12-16 10:54:21"
   }
 }
