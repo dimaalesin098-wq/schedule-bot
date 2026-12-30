@@ -387,6 +387,12 @@
       "date": "26.12.2026",
       "etag": "\"6b2e0ad5-13732\"",
       "last_modified": "Fri, 25 Dec 2026 06:19:01 GMT"
+    },
+    "https://www.fa.ru/upload/constructor/800/4f1mm019tawqylfzq3beo3exuvc279no/12.01.2027.pdf": {
+      "title": "12.01.2027",
+      "date": "12.01.2027",
+      "etag": "\"6b34aa7d-20892\"",
+      "last_modified": "Wed, 30 Dec 2026 06:53:49 GMT"
     }
   },
   "first_run": false,
@@ -475,6 +481,9 @@
     "https://www.fa.ru/upload/constructor/518/0kw8t5q0om0d8qnz7gkd94wkxqzw6sc6/18.12.2026.pdf|8688627722": "2026-12-17 05:44:48",
     "https://www.fa.ru/upload/constructor/477/eetp21oqj3jh13ntjy1teumzvt3h1l14/18.12.2026.pdf|1869030255": "2026-12-18 01:46:55",
     "https://www.fa.ru/upload/constructor/477/eetp21oqj3jh13ntjy1teumzvt3h1l14/18.12.2026.pdf|5991174919": "2026-12-18 01:46:55",
-    "https://www.fa.ru/upload/constructor/477/eetp21oqj3jh13ntjy1teumzvt3h1l14/18.12.2026.pdf|8688627722": "2026-12-18 01:46:55"
+    "https://www.fa.ru/upload/constructor/477/eetp21oqj3jh13ntjy1teumzvt3h1l14/18.12.2026.pdf|8688627722": "2026-12-18 01:46:55",
+    "https://www.fa.ru/upload/constructor/800/4f1mm019tawqylfzq3beo3exuvc279no/12.01.2027.pdf|1869030255": "2026-12-30 06:56:03",
+    "https://www.fa.ru/upload/constructor/800/4f1mm019tawqylfzq3beo3exuvc279no/12.01.2027.pdf|5991174919": "2026-12-30 06:56:03",
+    "https://www.fa.ru/upload/constructor/800/4f1mm019tawqylfzq3beo3exuvc279no/12.01.2027.pdf|8688627722": "2026-12-30 06:56:03"
   }
 }
